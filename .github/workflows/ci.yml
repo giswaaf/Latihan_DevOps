@@ -1,0 +1,13 @@
+name: CI
+on:
+  push:
+    branches: [main]
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker build -t web-ku .
+      - run: docker run -d -p 8080:80 web-ku
+      - run: sleep 3
+      - run: curl -f http://localhost:8080
